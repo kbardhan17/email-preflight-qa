@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Pre-Flight QA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <svg class="app-header__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#2f7df6"/>
+        <path d="M8 12.5l8 5.5 8-5.5M8 12.5h16v9H8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Email Pre-Flight QA</h1>
+        <p>Paste your email HTML and get a GO / NO-GO before you hit send.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: inputs -->
+    <section class="panel input-panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">Your email</h2>
+
+      <div class="field">
+        <label for="subject">Subject line</label>
+        <input id="subject" type="text" autocomplete="off" placeholder="Your spring picks are ready">
+        <p class="field__hint" id="subject-count">0 / 60 characters</p>
+      </div>
+
+      <div class="field field--grow">
+        <label for="html-input">Email HTML</label>
+        <textarea id="html-input" spellcheck="false" placeholder="Paste your email HTML here, or load a sample below."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="run-btn" class="btn btn--primary">Run Pre-Flight</button>
+        <button type="button" id="load-broken" class="btn btn--secondary">Load broken sample</button>
+        <button type="button" id="load-clean" class="btn btn--secondary">Load clean sample</button>
+      </div>
+      <p class="field__hint">Tip: press Ctrl+Enter (Cmd+Enter on Mac) in the HTML box to run.</p>
+    </section>
+
+    <!-- RIGHT: results -->
+    <section class="panel results-panel" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading" class="visually-hidden">Pre-flight results</h2>
+      <div id="results">
+        <div class="empty-state">
+          <p class="empty-state__title">No results yet</p>
+          <p>Paste your email HTML and click <strong>Run Pre-Flight</strong>. You'll get a verdict and a ranked list of what to fix before sending.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
