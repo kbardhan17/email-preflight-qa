@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Pre-Flight QA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <svg class="app-header__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#2f7df6"/>
+        <path d="M8 12.5l8 5.5 8-5.5M8 12.5h16v9H8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Email Pre-Flight QA</h1>
+        <p>Paste or upload your email HTML and get a GO / NO-GO before you hit send.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: inputs -->
+    <section class="panel input-panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">Your email</h2>
+
+      <div class="field">
+        <label for="subject">Subject line</label>
+        <input id="subject" type="text" autocomplete="off" placeholder="Your spring picks are ready">
+        <p class="field__hint" id="subject-count">0 / 60 characters</p>
+      </div>
+
+      <div class="field field--grow">
+        <div class="field__row">
+          <label for="html-input">Email HTML</label>
+          <div class="upload">
+            <span class="field__hint" id="file-name" aria-live="polite"></span>
+            <button type="button" id="upload-btn" class="btn btn--secondary btn--small">Upload HTML file</button>
+            <input type="file" id="file-input" accept=".html,.htm,.txt,text/html" hidden>
+          </div>
+        </div>
+        <textarea id="html-input" spellcheck="false" placeholder="Paste your email HTML here, upload a file, or drag a .html file onto this box."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="run-btn" class="btn btn--primary">Run Pre-Flight</button>
+        <button type="button" id="load-broken" class="btn btn--secondary">Load broken sample</button>
+        <button type="button" id="load-clean" class="btn btn--secondary">Load clean sample</button>
+      </div>
+      <p class="field__hint">Tip: press Ctrl+Enter (Cmd+Enter on Mac) in the HTML box to run.</p>
+    </section>
+
+    <!-- RIGHT: results + preview -->
+    <section class="panel results-panel" aria-label="Pre-flight output">
+
+      <div class="tabs" role="tablist" aria-label="Output views">
+        <button type="button" role="tab" id="tab-results" class="tab" aria-selected="true" aria-controls="pane-results">Results</button>
+        <button type="button" role="tab" id="tab-preview" class="tab" aria-selected="false" aria-controls="pane-preview" tabindex="-1">Email preview</button>
+      </div>
+
+      <!-- Results -->
+      <div id="pane-results" role="tabpanel" aria-labelledby="tab-results" aria-live="polite">
+        <div id="results">
+          <div class="empty-state">
+            <p class="empty-state__title">No results yet</p>
+            <p>Paste or upload your email HTML and click <strong>Run Pre-Flight</strong>. You'll get a verdict, a spam-risk score, and a ranked list of errors, warnings and recommendations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div id="pane-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
+        <div id="preview-empty" class="empty-state">
+          <p class="empty-state__title">Nothing to preview yet</p>
+          <p>Run Pre-Flight and your email will appear here, with its subject line the way a subscriber sees it.</p>
+        </div>
+
+        <div id="preview-content" class="preview" hidden>
+          <div class="subject-card">
+            <p class="subject-card__label">Subject line</p>
+            <h3 id="pv-subject" class="subject-card__subject"></h3>
+            <p id="pv-count" class="chip"></p>
+
+            <p class="subject-card__label">In the inbox list</p>
+            <div class="inbox-row">
+              <span class="inbox-row__sender">Your brand</span>
+              <span class="inbox-row__text"><strong id="pv-inbox-subject"></strong><span id="pv-inbox-pre"></span></span>
+            </div>
+          </div>
+
+          <div class="device-bar">
+            <span>Preview width</span>
+            <div class="seg" role="group" aria-label="Preview width">
+              <button type="button" id="dev-desktop" class="seg__btn" aria-pressed="true">Desktop</button>
+              <button type="button" id="dev-mobile" class="seg__btn" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+
+          <div class="device" id="device">
+            <iframe id="pv-frame" title="Email preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          </div>
+          <p class="field__hint">Links are switched off in the preview. Images load from their original addresses.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
